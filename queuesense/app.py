@@ -1,7 +1,7 @@
-"""QueueSense: local synthetic-data workflow prototype.
+"""QueueSense: local OPD workflow prototype.
 
-This application is for hackathon demonstration with synthetic scenarios only.
-It is not clinically validated and must never guide real patient care.
+Use synthetic scenarios only. This application is not clinically validated
+and must never guide real patient care.
 """
 from __future__ import annotations
 
@@ -44,7 +44,7 @@ def get_bundle():
 
 
 def predict(record):
-    """Return an advisory result for a synthetic demonstration scenario."""
+    """Return an advisory result for an intake scenario."""
     safety = assess(record)
     bundle = get_bundle()
     model_level, model_department, confidence, model_flags = 4, "General Medicine", 0.0, []
@@ -132,7 +132,7 @@ def intake():
                 confidence, model_level, model_department, reasons)
                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (
-                visit_id, record["name"] or "Synthetic scenario", int(age),
+                visit_id, record["name"] or "Scenario", int(age),
                 record["sex"], record["chief_complaint"], result["level"],
                 result["department"], ";".join(result["flags"]), result["confidence"],
                 result["model_level"], result["model_department"],
@@ -162,7 +162,7 @@ def clinician_override(patient_id: int):
     try:
         level = int(request.form.get("level", ""))
     except ValueError:
-        flash("Choose a valid demonstration level.")
+        flash("Choose a valid priority level.")
         return redirect(url_for("dashboard"))
     note = request.form.get("note", "").strip()
     if level not in range(1, 6) or not note:
@@ -173,7 +173,7 @@ def clinician_override(patient_id: int):
             "UPDATE patients SET level = ?, override_note = ? WHERE id = ?",
             (level, note[:500], patient_id),
         )
-    flash("Demonstration override saved.")
+    flash("Priority override saved.")
     return redirect(url_for("dashboard"))
 
 
