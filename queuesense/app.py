@@ -97,7 +97,7 @@ def dashboard():
             "SELECT status, COUNT(*) AS n FROM patients GROUP BY status"
         ).fetchall()
     counts = {row["status"]: row["n"] for row in count_rows}
-    return render_template("dashboard.html", patients=patients, total=total, counts=counts)
+    return render_template("dashboard.html", patients=patients, total=total, counts=counts, model_ready=get_bundle() is not None)
 
 
 @app.route("/intake", methods=["GET", "POST"])
