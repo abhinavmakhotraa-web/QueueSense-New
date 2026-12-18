@@ -1,1 +1,26 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QueueSense | OPD Triage</title><link rel="stylesheet" href="{{url_for('static',filename='style.css')}}"></head><body><nav><a class="brand" href="/">◈ QueueSense</a><div><a href="/">Live queue</a><a href="/intake">New intake</a><a href="/analytics">Analytics</a></div><span class="live">● SYSTEM ONLINE</span></nav><main>{% with messages=get_flashed_messages() %}{% for m in messages %}<div class="notice">{{m}}</div>{% endfor %}{% endwith %}{% block body %}{% endblock %}</main><footer>QueueSense · Clinician-in-the-loop decision support · Synthetic hackathon data only</footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09131f">
+  <meta name="description" content="QueueSense synthetic OPD workflow simulation for hackathon demonstration.">
+  <title>{% block title %}QueueSense · OPD Flow Lab{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <nav class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">Q</span><span>Queue<span class="brand-accent">Sense</span><small>OPD FLOW LAB</small></span></a>
+    <div class="nav-links"><a href="/">Overview</a><a href="/intake">New scenario</a><a href="/analytics">Insights</a></div>
+    <span class="system-pill"><i></i> LOCAL SIMULATION</span>
+  </nav>
+  <main>
+    <div class="safety-strip"><b>DEMO ENVIRONMENT</b><span>Synthetic scenarios only · Not clinically validated · Never use for real patient-care decisions</span></div>
+    {% with messages = get_flashed_messages() %}{% for message in messages %}<div class="notice">{{ message }}</div>{% endfor %}{% endwith %}
+    {% block body %}{% endblock %}
+  </main>
+  <footer><span>◈ QueueSense</span><span>Designed for responsible workflow exploration · Hackathon prototype</span></footer>
+</body></html>
